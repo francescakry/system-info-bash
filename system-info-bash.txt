@@ -1,0 +1,26 @@
+#!/bin/bash
+
+echo "System Information Report" > system_report.txt
+echo "Generated on: $(date)" >> system_report.txt
+
+echo "Hostname: $(hostname)" >> system_report.txt
+echo "Operating System: $(lsb_release -d | awk -F':' '{print $2}')" >> system_report.txt
+echo "Kernel Version: $(uname -r)" >> system_report.txt
+
+echo "CPU Info:" >> system_report.txt
+lscpu | grep "Model name" >> system_report.txt
+
+echo "System Uptime: $(uptime -p)" >> system_report.txt
+
+echo "Memory Info:" >> system_report.txt
+free -h >> system_report.txt
+
+echo "IP & MAC Address Info:" >> system_report.txt
+ip -o addr show >> system_report.txt
+ip link | grep ether >> system_report.txt
+
+echo "Filesystem Usage:" >> system_report.txt
+df -h >> system_report.txt
+
+echo "Recent Errors (last 5 lines):" >> system_report.txt
+grep -i "error" /var/log/syslog | tail -5 >> system_report.txt
